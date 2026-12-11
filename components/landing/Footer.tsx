@@ -16,7 +16,7 @@ export function Footer() {
                 Ready to see your clouds on one drive?
               </h2>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-muted">
-                Join the waitlist for the Windows beta. We&apos;ll send the download link when your invite is ready.
+                Download the Windows beta now to use it with Dropbox. For Google Drive, join the waitlist: we&apos;ll email you when your invite is ready.
               </p>
               <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 <a href="#roadmap" className="rounded-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline">
@@ -44,7 +44,7 @@ export function Footer() {
       <div className="border-t border-line py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <a href="#top" aria-label="HyperDrive — back to top" className="flex items-center gap-2 self-start rounded-sm text-ink">
-            <LogoMark className="size-4" />
+            <LogoMark className="h-4 w-auto" />
             <span className="text-sm font-medium">HyperDrive</span>
           </a>
           <nav aria-label="Footer">

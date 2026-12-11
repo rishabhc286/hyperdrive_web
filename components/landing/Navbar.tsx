@@ -79,7 +79,7 @@ export function Navbar() {
           <Logo />
         </a>
 
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden items-center gap-6 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = activeHash === link.href;
             return (
@@ -111,7 +111,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="-mr-2 ml-auto inline-flex size-9 items-center justify-center rounded-md text-ink-muted hover:text-ink sm:ml-0 lg:hidden"
+          className="-mr-2 ml-auto inline-flex size-9 items-center justify-center rounded-md text-ink-muted hover:text-ink sm:ml-0 xl:hidden"
         >
           {menuOpen ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
         </button>
@@ -119,7 +119,7 @@ export function Navbar() {
 
       {/* Overlay (out of document flow) so opening/closing never shifts page content
           mid-scroll; always rendered so `aria-controls` resolves. */}
-      <div id="mobile-nav" hidden={!menuOpen} className="absolute inset-x-0 top-full border-b border-line bg-obsidian lg:hidden">
+      <div id="mobile-nav" hidden={!menuOpen} className="absolute inset-x-0 top-full border-b border-line bg-obsidian xl:hidden">
         <ul className={`${WRAP} flex flex-col py-2`}>
           {NAV_LINKS.map((link) => (
             <li key={link.href}>

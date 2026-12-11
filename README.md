@@ -34,6 +34,7 @@ This is the landing page and early-access waitlist for **HyperDrive**, a free, o
 | **Hero + waitlist** | Headline, provider picker (Google Drive / Dropbox / OneDrive), email signup, and a live waitlist counter. |
 | **How it works** | A fully interactive Windows File Explorer mock of `H:\`. Press **Stream** or **Seek** on any file to watch Windows reads (`IRP_MJ_READ`) turn into HTTP `Range` requests that fill a 4 MB-chunk LRU cache — with a live chunk map, request log, and telemetry. It's a client-side simulation; no real network requests are made. |
 | **Features** | The six core capabilities: one drive for both clouds, range streaming, encrypted capped cache, read-only design, local credentials, open source. |
+| **Download** | Button that downloads the newest published Windows installer (`/download`), and the three install steps. |
 | **Architecture** | The six layers from a Win32 `ReadFile()` down to the provider APIs. Click, hover, or arrow-key through layers to inspect each one's role, protocols, key detail, and purpose. |
 | **Roadmap** | The five build phases, from the virtual drive to the public launch, with status for each. |
 | **FAQ** | Accordion with privacy, disk usage, editing, and platform answers (also emitted as `FAQPage` JSON-LD for search engines). |
@@ -156,7 +157,8 @@ app/
   layout.tsx                 Fonts, base metadata, viewport
   page.tsx                   Page composition + page-level SEO metadata
   opengraph-image.tsx        Generated 1200×630 social image
-  icon.svg                   Favicon
+  icon.png, apple-icon.png   Site icons
+  download/route.ts          Redirects to the newest installer on GitHub
 components/landing/
   Navbar.tsx                 Sticky nav, active-section highlight, mobile menu
   HeroWaitlist.tsx           Hero + live counter
@@ -164,6 +166,7 @@ components/landing/
   VirtualDriveSimulator.tsx  "How it works" section
   simulator/                 Explorer window + chunk inspector UI
   FeaturesBento.tsx          Features grid
+  DownloadSection.tsx        Installer download
   ArchitecturePipeline.tsx   Layer list + inspector
   Roadmap.tsx                Build phases
   FaqSection.tsx             FAQ accordion + JSON-LD

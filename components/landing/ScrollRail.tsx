@@ -22,6 +22,7 @@ const ITEMS = [
   { id: "top", label: "HyperDrive" },
   { id: "how-it-works", label: "How it works" },
   { id: "features", label: "Features" },
+  { id: "download", label: "Download" },
   { id: "architecture", label: "Architecture" },
   { id: "roadmap", label: "Roadmap" },
   { id: "faq", label: "FAQ" },
