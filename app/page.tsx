@@ -9,9 +9,9 @@ import { FaqSection } from "@/components/landing/FaqSection";
 import { Footer } from "@/components/landing/Footer";
 import { ScrollRail } from "@/components/landing/ScrollRail";
 
-const title = "HyperDrive — Mount All Your Cloud Storage as a Local Drive";
+const title = "HyperDrive — Google Drive and Dropbox on One Windows Drive";
 const description =
-  "HyperDrive merges Google Drive, Dropbox, and OneDrive into one native H:\\ drive in Windows File Explorer. Stream multi-gigabyte files on demand with HTTP Range Requests and local LRU chunk caching — zero upfront downloads. Join the early-access waitlist.";
+  "HyperDrive is a free, open-source Windows app that shows Google Drive and Dropbox as one read-only H:\\ drive in File Explorer. Files stream when you open them, with an encrypted local cache and no HyperDrive server handling your files. Join the beta waitlist.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "WinFsp",
     "Google Drive",
     "Dropbox",
-    "OneDrive",
+    "open source",
     "mount cloud storage",
     "HTTP range requests",
     "virtual filesystem",

@@ -102,7 +102,7 @@ export type SimulatorAction =
 export function createInitialState(): SimulatorState {
   const boot: Array<[LogKind, string]> = [
     ["sys", "WinFsp FspFileSystemStartDispatcher → OK"],
-    ["sys", `Mounted H:\\ — HyperDrive · 3 providers · ${DRIVE_FILES.length} files`],
+    ["sys", `Mounted H:\\ — HyperDrive · read-only · 2 providers · ${DRIVE_FILES.length} files`],
     [
       "sys",
       `LRU chunk cache · ${formatBytes(CHUNK_SIZE)} chunks · ${formatBytes(

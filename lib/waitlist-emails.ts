@@ -239,20 +239,19 @@ const D = {
 
 export function confirmationEmail(s: SignupDetails): EmailContent {
   const position = numberFormat.format(s.position);
-  const clouds = providerLabels(s.providers);
   const site = publicSiteUrl();
   const subject = `You're #${position} on the HyperDrive waitlist`;
-  const preview = `Your spot is saved. ${clouds} → one H:\\ drive, coming to Windows.`;
+  const preview = `Your spot is saved. Google Drive and Dropbox on one H:\\ drive for Windows.`;
 
   const text = [
     `You're #${position} on the HyperDrive waitlist.`,
     "",
-    `Thanks for signing up. When the Windows alpha is ready, we'll send you an installer that mounts ${clouds} as a single H:\\ drive in File Explorer.`,
+    `Thanks for signing up. When your invite is ready, we'll send you a link to the Windows beta, which shows Google Drive and Dropbox as one read-only H:\\ drive in File Explorer.`,
     "",
     "What happens next",
-    "1. We finish the Windows alpha.",
-    "2. You get one email with your invite and installer.",
-    "3. Sign in to your clouds. They show up as H:\\ and files stream as you open them.",
+    "1. We test the Windows beta and invite people in small groups.",
+    "2. You get one email with your invite and the download link.",
+    "3. Connect your clouds. They show up on H:\\ and files stream as you open them.",
     "",
     ...(site ? [`See how it works: ${site}/#how-it-works`, ""] : []),
     "That's the only email you'll get until then. Reply \"remove\" to leave the list.",
@@ -267,7 +266,7 @@ export function confirmationEmail(s: SignupDetails): EmailContent {
                         <td style="padding:9px 14px;border-top:1px solid ${D.line};font-family:${FONT};font-size:14px;color:${D.ink};">
                           <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${p.color};margin-right:10px;vertical-align:-1px;"></span>${escapeHtml(p.label)}
                         </td>
-                        <td align="right" style="padding:9px 14px;border-top:1px solid ${D.line};font-family:${MONO};font-size:11px;color:${D.subtle};white-space:nowrap;">☁ on demand</td>
+                        <td align="right" style="padding:9px 14px;border-top:1px solid ${D.line};font-family:${MONO};font-size:11px;color:${D.subtle};white-space:nowrap;">${p.id === "onedrive" ? "not supported yet" : "☁ on demand"}</td>
                       </tr>`,
     )
     .join("");
@@ -328,7 +327,7 @@ export function confirmationEmail(s: SignupDetails): EmailContent {
               <p style="margin:24px 0 0;font-size:13px;color:${D.muted};">Your place in line</p>
               <p style="margin:2px 0 0;font-size:64px;line-height:1;font-weight:700;letter-spacing:-0.04em;color:${D.ink};">#${position}</p>
               <p style="margin:24px 0 0;font-size:16px;line-height:1.6;color:${D.muted};">
-                When the Windows alpha is ready, you'll get an installer that mounts ${escapeHtml(clouds)} as one
+                When your invite is ready, you'll get a link to the Windows beta, which shows Google Drive and Dropbox as one read-only
                 <span style="font-family:${MONO};color:${D.ink};">H:\\</span> drive in File Explorer. Files stream in as you open them, so nothing downloads upfront.
               </p>
             </td>
@@ -344,7 +343,7 @@ export function confirmationEmail(s: SignupDetails): EmailContent {
                   </td>
                 </tr>${folderRows}
               </table>
-              <p style="margin:10px 0 0;font-size:12px;color:${D.subtle};">Your clouds, as they'll appear in File Explorer.</p>
+              <p style="margin:10px 0 0;font-size:12px;color:${D.subtle};">The clouds you picked. HyperDrive works with Google Drive and Dropbox today.</p>
             </td>
           </tr>
 
@@ -354,12 +353,12 @@ export function confirmationEmail(s: SignupDetails): EmailContent {
               <p style="margin:0 0 20px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${D.subtle};">What happens next</p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${step(
                 "01",
-                "We finish the Windows alpha",
-                "WinFsp driver, range-request streaming and the local chunk cache are in progress.",
-              )}${step("02", "You get one invite email", "With the installer and a short setup guide. No newsletters in between.")}${step(
+                "We test the Windows beta",
+                "The app works. We're inviting people in small groups while we test it on more PCs.",
+              )}${step("02", "You get one invite email", "With the download link and a short setup guide. No newsletters in between.")}${step(
                 "03",
-                "Your clouds become H:\\",
-                "Sign in once. Open, search and save files from any app, just like a local disk.",
+                "Your clouds appear on H:\\",
+                "Connect your accounts, then open files with the apps you already use. The drive is read-only, so nothing in your clouds changes.",
               )}
               </table>
             </td>

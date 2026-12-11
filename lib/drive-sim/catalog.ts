@@ -56,7 +56,7 @@ export const PROVIDERS: Record<CloudProviderId, ProviderMeta> = {
   },
 };
 
-export const PROVIDER_ORDER: CloudProviderId[] = ["google-drive", "dropbox", "onedrive"];
+export const PROVIDER_ORDER: CloudProviderId[] = ["google-drive", "dropbox"];
 
 export const CLOUD_POOL_BYTES = PROVIDER_ORDER.reduce((sum, id) => sum + PROVIDERS[id].capacityBytes, 0);
 
@@ -95,11 +95,11 @@ export const DRIVE_FILES: DriveFile[] = [
   {
     id: "project-backup",
     name: "Project_Backup_2026.tar.zst",
-    provider: "onedrive",
+    provider: "dropbox",
     folder: "Backups",
     sizeBytes: Math.round(4.2 * GiB),
     kind: "archive",
-    remoteId: "01BYE5RZ6QN3",
+    remoteId: "id:5kB1xRt7",
   },
   {
     id: "game-assets",
@@ -113,11 +113,11 @@ export const DRIVE_FILES: DriveFile[] = [
   {
     id: "arch-specs",
     name: "Architecture_Specs.pdf",
-    provider: "onedrive",
+    provider: "google-drive",
     folder: "Docs",
     sizeBytes: Math.round(10.4 * MiB),
     kind: "document",
-    remoteId: "01BYE5RZ2LK8",
+    remoteId: "1Mv6sGd2Kt9",
   },
   {
     id: "pg-snapshot",

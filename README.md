@@ -1,10 +1,10 @@
 # HyperDrive — website
 
-**Mount all your cloud storage as a local drive.**
+**Open your cloud storage like a local drive.**
 
-This is the landing page and early-access waitlist for **HyperDrive**, a Windows virtual filesystem that merges Google Drive, Dropbox, and OneDrive into a single native `H:\` drive in File Explorer. Files stream on demand through HTTP Range requests and a local LRU chunk cache, so nothing downloads upfront.
+This is the landing page and early-access waitlist for **HyperDrive**, a free, open-source Windows app that shows Google Drive and Dropbox as one read-only `H:\` drive in File Explorer. Files stream on demand through HTTP Range requests and an encrypted local cache, so nothing downloads upfront.
 
-> The HyperDrive app itself is in development. This repository contains the website only.
+> The HyperDrive app is in beta, in [its own repository](https://github.com/rishabhc286/hyperdrive). This repository contains the website only.
 
 ![HyperDrive landing page](docs/hero.png)
 
@@ -33,9 +33,9 @@ This is the landing page and early-access waitlist for **HyperDrive**, a Windows
 | --- | --- |
 | **Hero + waitlist** | Headline, provider picker (Google Drive / Dropbox / OneDrive), email signup, and a live waitlist counter. |
 | **How it works** | A fully interactive Windows File Explorer mock of `H:\`. Press **Stream** or **Seek** on any file to watch Windows reads (`IRP_MJ_READ`) turn into HTTP `Range` requests that fill a 4 MB-chunk LRU cache — with a live chunk map, request log, and telemetry. It's a client-side simulation; no real network requests are made. |
-| **Features** | The six core capabilities: unified namespace, range streaming, sparse files + capped cache, native WinFsp integration, local credential vault, delta sync. |
-| **Architecture** | The six layers from a Win32 `ReadFile()` down to the provider APIs. Click, hover, or arrow-key through layers to inspect each one's role, protocols, latency target, and purpose. |
-| **Roadmap** | The five build phases, from the Spring Boot foundation to the public alpha, with status for each. |
+| **Features** | The six core capabilities: one drive for both clouds, range streaming, encrypted capped cache, read-only design, local credentials, open source. |
+| **Architecture** | The six layers from a Win32 `ReadFile()` down to the provider APIs. Click, hover, or arrow-key through layers to inspect each one's role, protocols, key detail, and purpose. |
+| **Roadmap** | The five build phases, from the virtual drive to the public launch, with status for each. |
 | **FAQ** | Accordion with privacy, disk usage, editing, and platform answers (also emitted as `FAQPage` JSON-LD for search engines). |
 | **Get started + footer** | Second signup form, links, and credits. |
 | **Scroll rail** | On screens ≥ 1024 px, a scroll-linked rail on the right: section names peel off a stack, climb the edge letter by letter, and land as the current title, next to a document ruler with a % marker. |
@@ -204,7 +204,7 @@ The easiest path is **[Vercel](https://vercel.com/new)**:
 - **Without `DATABASE_URL`, signups live in memory** and are lost on restart, redeploy, or serverless cold start. Always set it in production.
 - **Rate limiting is per instance** and trusts the `X-Forwarded-For` header from your host. Use a shared store (e.g. Redis) at scale.
 - **The counter shows the real number of signups**, read from the database (polled every 20 seconds). With no signups yet, it reads "Be the first to join the waitlist."
-- **Simulator figures are illustrative.** Provider capacities (100 + 50 + 25 GB) total a 175 GB pool, while the Features copy mentions 150 GB.
+- **Simulator figures are illustrative.** Provider capacities (100 + 50 GB) and speeds are made up. OneDrive is offered in the waitlist form only, to measure interest: the app doesn't support it.
 
 ## Notes for contributors
 
