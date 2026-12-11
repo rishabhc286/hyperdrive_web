@@ -10,38 +10,33 @@ const Code = ({ children }: { children: ReactNode }) => <code className="font-mo
 
 const FEATURES: Feature[] = [
   {
-    title: "One drive for every cloud",
+    title: "One drive for both clouds",
     body: (
       <>
-        Google Drive, Dropbox, and OneDrive under a single <Code>H:\</Code> — no duplicated files, no juggling three sync
-        agents.
+        Google Drive and Dropbox under a single <Code>H:\</Code>, with several accounts of each side by side. Pick another
+        letter if you like.
       </>
     ),
   },
   {
     title: "Range streaming",
-    body: "Only the byte ranges an app actually reads are fetched, so VLC, Premiere, or a Python script can start before the file “downloads”.",
+    body: "Files are fetched in pieces of at most 4 MB, with read-ahead for videos, so VLC can start before the file “downloads”.",
   },
   {
-    title: "Sparse files, capped cache",
-    body: "Chunks live in NTFS sparse files under a disk budget you set. Cold chunks are evicted automatically, so a 150 GB pool fits on a 20 GB laptop.",
+    title: "Encrypted, capped cache",
+    body: "Pieces you open are kept in an AES-256 encrypted cache, 5 GB by default. Change the size or folder, or turn it off. It pauses when your disk runs low.",
   },
   {
-    title: "Native to Windows",
-    body: "Built on WinFsp, so Explorer behaves as it does with a local disk: thumbnails, file locking, and safe copy-on-write saves.",
+    title: "Read-only by design",
+    body: "HyperDrive never uploads, changes, or deletes anything in your clouds. It asks Google and Dropbox for read-only file access.",
   },
   {
     title: "Credentials stay local",
-    body: "OAuth tokens are encrypted on your machine and refreshed automatically. Your files are never stored on HyperDrive servers.",
+    body: "Your sign-ins are encrypted by Windows on your PC and go only to Google and Dropbox. There is no HyperDrive account.",
   },
   {
-    title: "Delta sync",
-    body: (
-      <>
-        Remote changes arrive through cursor-based change feeds (<Code>changes.list</Code>, <Code>delta</Code>) instead of
-        rescanning whole folder trees.
-      </>
-    ),
+    title: "Free and open source",
+    body: "HyperDrive is licensed under GPL-3.0, so anyone can read the code, check what it does, or build it themselves.",
   },
 ];
 
@@ -51,8 +46,8 @@ export function FeaturesBento() {
     <Section
       id="features"
       label="Features"
-      title="Engineered like an OS subsystem, not another sync client."
-      description="HyperDrive sits below File Explorer, inside the Windows I/O path, so every app gets cloud files through ordinary file calls."
+      title="A drive, not another sync client."
+      description="HyperDrive adds a drive letter to Windows, so your apps open cloud files through ordinary file calls."
     >
       <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map((feature) => (

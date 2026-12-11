@@ -15,37 +15,38 @@ const FAQS: Faq[] = [
   {
     question: "Does HyperDrive store my cloud files on its own servers?",
     answer: [
-      "No. There is no HyperDrive file relay. Bytes stream directly from Google Drive, Dropbox, or OneDrive to your PC over TLS, using each provider's own API — HyperDrive's infrastructure is never in the data path.",
-      "Your OAuth tokens are encrypted on your machine with Windows DPAPI, and file metadata, the chunk-cache index, and sync cursors all live locally. Nothing about your files is uploaded to us.",
+      "No. There is no HyperDrive server for your files. They go straight from Google Drive or Dropbox to your PC over an encrypted connection.",
+      "Your sign-ins are encrypted on your PC with Windows DPAPI, and the file cache stays on your PC too. This website stores only what you enter in the waitlist form: your email address and the clouds you picked.",
     ],
   },
   {
-    question: "How does it handle huge files (e.g., 20 GB videos or datasets) on a laptop with low disk space?",
+    question: "How does it handle huge files on a laptop with low disk space?",
     answer: [
-      "Three mechanisms work together. HTTP Range Requests fetch only the 4 MB chunks around the offsets an app actually reads — seek to the last minute of a 20 GB video and only that region is downloaded.",
-      "Those chunks are written into NTFS sparse files at their real offsets, so un-fetched regions occupy zero bytes on disk (`FSCTL_SET_SPARSE`).",
-      "Finally, the local cache has a hard cap you choose. When it fills, the least-recently-used chunks are evicted automatically, so a large cloud library never outgrows a small SSD.",
+      "HyperDrive downloads a file in pieces of at most 4 MB as an app reads it. Jump to the end of a long video, and it fetches that part instead of everything before it.",
+      "The pieces are kept in an encrypted cache with a limit you choose (5 GB by default). When it's full, the pieces you used least recently are removed. If your disk is almost full, the cache pauses.",
+      "Copying a file off `H:\\` or reading it to the end still downloads all of it.",
     ],
   },
   {
     question: "Can I edit and save files directly inside H:\\?",
     answer: [
-      "Yes. When a file is opened for writing, HyperDrive stages a Copy-on-Write working copy locally; your edits land there while the cloud version stays untouched.",
-      "When the last handle closes (`CloseHandle`), the new version is uploaded asynchronously through each provider's resumable upload sessions, so interrupted uploads continue instead of restarting. If the remote file changed in the meantime, HyperDrive keeps both versions rather than silently overwriting either.",
+      "Not yet. The drive is read-only: you can open files and copy them to your PC, but HyperDrive never uploads, changes, or deletes anything in your clouds.",
+      "Files need an internet connection when you open them. The cache isn't an offline copy.",
     ],
   },
   {
-    question: "Which operating systems are supported at launch?",
+    question: "What works in the beta?",
     answer: [
-      "Windows 10 and Windows 11 (x64) first, built on WinFsp.",
-      "macOS and Linux support via FUSE is planned after the public alpha. Only the VFS layer is OS-specific — the streaming engine, cache, and provider adapters are designed to be shared across platforms.",
+      "Windows 10 and Windows 11 (64-bit), with Google Drive (My Drive) and Dropbox. OneDrive, macOS, Linux, Google Docs/Sheets/Slides, and files shared with you on Google Drive aren't supported yet.",
+      "Until Google approves HyperDrive, only invited testers can connect Google Drive, and Google asks them to reconnect about once a week. Dropbox doesn't need an invite from us to connect.",
+      "The installer isn't signed yet, so Windows shows a warning before it runs.",
     ],
   },
   {
-    question: "How is this different from Google Drive for Desktop or OneDrive?",
+    question: "How is this different from the Google Drive or Dropbox desktop apps?",
     answer: [
-      "Those clients do a good job for their own cloud, but each mounts only its own provider. HyperDrive gives you one drive letter across Google Drive, Dropbox, and OneDrive at the same time.",
-      "It also enforces a strict, global disk-cache cap with automatic eviction, and exposes developer-grade telemetry and control: per-request range logs, cache hit ratios, and tunable read-ahead.",
+      "Those apps each show their own cloud, and they can also save and sync your changes. HyperDrive puts both clouds, and several accounts of each, on one drive letter for reading.",
+      "It also keeps one size limit for the whole cache, and its code is open source under GPL-3.0.",
     ],
   },
 ];
@@ -70,7 +71,7 @@ export function FaqSection() {
     <Section
       id="faq"
       label="FAQ"
-      title="Questions developers ask first."
+      title="Questions people ask first."
       description="Privacy, disk usage, editing, and platform support."
     >
       <script

@@ -14,7 +14,7 @@ function WaitlistCount({ total }: { total: number }) {
   return (
     <>
       <span className="text-ink-muted tabular-nums">{numberFormat.format(total)}</span>{" "}
-      {total === 1 ? "person is" : "developers and power users are"} on the waitlist
+      {total === 1 ? "person is" : "people are"} on the waitlist
     </>
   );
 }
@@ -51,19 +51,19 @@ export function HeroWaitlist() {
     <section id="top" aria-labelledby="hero-title">
       <div className={`${WRAP} pt-24 pb-24 sm:pt-36 sm:pb-32`}>
         <p className="text-sm text-ink-muted">
-          Coming soon <span className="text-ink-subtle">·</span> Windows virtual filesystem
+          In beta <span className="text-ink-subtle">·</span> Free and open source for Windows
         </p>
 
         <h1
           id="hero-title"
           className="mt-6 max-w-3xl text-[2.5rem] leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink sm:text-6xl"
         >
-          Mount all your cloud storage as a local drive.
+          Open your cloud storage like a local drive.
         </h1>
 
         <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-pretty text-ink-muted">
-          HyperDrive merges Google Drive, Dropbox, and OneDrive into a single{" "}
-          <code className="font-mono text-[0.92em] text-ink">H:\</code> drive in File Explorer. Files stream in as you read
+          HyperDrive puts Google Drive and Dropbox on a single read-only{" "}
+          <code className="font-mono text-[0.92em] text-ink">H:\</code> drive in File Explorer. Files stream in as you open
           them, so nothing downloads upfront.
         </p>
 

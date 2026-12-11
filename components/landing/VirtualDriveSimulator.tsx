@@ -21,11 +21,11 @@ const STEPS = [
   },
   {
     title: "Only that chunk is fetched",
-    body: "The offset maps to a 4 MB chunk. A cache miss becomes an HTTP Range request to the provider.",
+    body: "The offset maps to a 4 MB chunk. If it isn't cached, it becomes an HTTP Range request to the provider.",
   },
   {
     title: "Hot chunks stay local",
-    body: "Responses land in an LRU cache. Re-reads are instant; cold chunks are evicted when space runs low.",
+    body: "Chunks land in an encrypted cache on your PC, so opening a file again is quicker. Chunks you haven't used lately are removed to make room.",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export function VirtualDriveSimulator() {
       description={
         <>
           Press Stream or Seek on any file below and watch Windows reads turn into HTTP Range requests that fill a small
-          local cache. The rest of the file never leaves the cloud.{" "}
+          local cache. The rest of the file stays in the cloud.{" "}
           <span className="text-ink-subtle">(A simulation — no real network requests.)</span>
         </>
       }

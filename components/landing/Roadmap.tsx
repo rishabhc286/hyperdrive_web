@@ -1,6 +1,6 @@
 import { Section } from "@/components/landing/Section";
 
-type PhaseStatus = "In progress" | "Up next" | "Planned";
+type PhaseStatus = "Done" | "In progress" | "Up next" | "Planned";
 
 interface Phase {
   title: string;
@@ -10,58 +10,47 @@ interface Phase {
 
 const PHASES: Phase[] = [
   {
-    title: "Foundation",
+    title: "Virtual drive",
+    status: "Done",
+    deliverables: [
+      "Read-only H:\\ drive in Windows File Explorer",
+      "Google Drive and Dropbox connections",
+      "Several accounts side by side",
+      "Sign-in without a HyperDrive server",
+    ],
+  },
+  {
+    title: "Streaming and cache",
+    status: "Done",
+    deliverables: [
+      "On-demand downloads in 4 MB pieces",
+      "Read-ahead and faster video start",
+      "Encrypted local cache with a size limit",
+    ],
+  },
+  {
+    title: "Hardening and installer",
+    status: "Done",
+    deliverables: [
+      "Security review and automated checks",
+      "Plain-language app with light and dark themes",
+      "Windows installer",
+    ],
+  },
+  {
+    title: "Closed beta",
     status: "In progress",
-    deliverables: [
-      "Spring Boot backend",
-      "React control dashboard",
-      "PostgreSQL metadata schema",
-      "OAuth 2.0 integration",
-      "Google Drive API connector",
-    ],
+    deliverables: ["Testing on more PCs", "Update notifications", "Fixes from beta feedback"],
   },
   {
-    title: "Virtual filesystem",
-    status: "Up next",
-    deliverables: [
-      "WinFsp native driver integration",
-      "Mounting H:\\ in Windows File Explorer",
-      "Directory enumeration",
-      "gRPC / Named Pipe IPC bridge",
-    ],
-  },
-  {
-    title: "HTTP Range streaming engine",
+    title: "Public launch",
     status: "Planned",
-    deliverables: [
-      "206 Partial Content byte-range fetching",
-      "4 MB block coalescing",
-      "NTFS sparse file allocation",
-      "LRU local cache eviction",
-    ],
-  },
-  {
-    title: "Multi-cloud & delta sync",
-    status: "Planned",
-    deliverables: [
-      "Dropbox & OneDrive Graph API adapters",
-      "Cursor-based background metadata sync (changes.list / delta)",
-      "Copy-on-write safe file edits",
-    ],
-  },
-  {
-    title: "Hardening & public alpha",
-    status: "Planned",
-    deliverables: [
-      "Windows Shell / Explorer stress testing",
-      "Rate-limit token buckets",
-      "Encrypted local token vault (DPAPI)",
-      "Public alpha installer release",
-    ],
+    deliverables: ["Google verification, so anyone can connect Google Drive", "Dropbox production approval", "Public release"],
   },
 ];
 
 const STATUS_STYLE: Record<PhaseStatus, { text: string; dot: string }> = {
+  Done: { text: "text-ink-muted", dot: "bg-ink-muted" },
   "In progress": { text: "text-accent", dot: "bg-accent" },
   "Up next": { text: "text-ink-muted", dot: "bg-ink-muted" },
   Planned: { text: "text-ink-subtle", dot: "border border-ink-subtle" },
@@ -73,8 +62,8 @@ export function Roadmap() {
     <Section
       id="roadmap"
       label="Roadmap"
-      title="Transparent build roadmap: from VFS core to multi-cloud."
-      description="HyperDrive ships in five incremental phases, each one ending with something you can run."
+      title="Where HyperDrive is today, and what comes next."
+      description="The app works and is in beta. The public launch comes after more testing and the cloud providers' approval."
     >
       <ol className="border-t border-line">
         {PHASES.map((phase, i) => {

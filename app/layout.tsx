@@ -21,11 +21,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "HyperDrive — Unified Cloud Storage as a Native Windows Drive",
+    default: "HyperDrive — Google Drive and Dropbox as One Windows Drive",
     template: "%s · HyperDrive",
   },
   description:
-    "HyperDrive mounts Google Drive, Dropbox, and OneDrive as a single native H:\\ drive in Windows File Explorer.",
+    "HyperDrive shows Google Drive and Dropbox as one read-only H:\\ drive in Windows File Explorer.",
   applicationName: "HyperDrive",
   formatDetection: { telephone: false, email: false, address: false },
 };

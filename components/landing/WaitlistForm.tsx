@@ -193,7 +193,7 @@ export function WaitlistForm({ inputId, anchorId, onTotalChange }: WaitlistFormP
           )}
 
           <p id={ids.privacy} className="mt-3 text-sm text-ink-subtle">
-            One email when your alpha invite is ready. Nothing else.
+            One confirmation now, and one email when your beta invite is ready. Nothing else.
           </p>
         </form>
       )}
@@ -211,8 +211,8 @@ function SuccessMessage({ result, onReset }: { result: Success; onReset: () => v
         <span className="tabular-nums">#{numberFormat.format(result.position)}</span>.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-        We&apos;ll email <span className="break-all text-ink">{result.email}</span> when the alpha is ready to mount{" "}
-        {providerLabels.join(", ")} as <code className="font-mono text-ink">H:\</code>.
+        We&apos;ll email <span className="break-all text-ink">{result.email}</span> when your beta invite is ready. You
+        picked {providerLabels.join(", ")}; HyperDrive works with Google Drive and Dropbox today.
       </p>
       <button type="button" onClick={onReset} className="mt-3 rounded-sm text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline">
         Add another email
