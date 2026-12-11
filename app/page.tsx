@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroWaitlist } from "@/components/landing/HeroWaitlist";
 import { VirtualDriveSimulator } from "@/components/landing/VirtualDriveSimulator";
+import { DownloadSection } from "@/components/landing/DownloadSection";
 import { ArchitecturePipeline } from "@/components/landing/ArchitecturePipeline";
 import { FeaturesBento } from "@/components/landing/FeaturesBento";
 import { Roadmap } from "@/components/landing/Roadmap";
@@ -62,6 +63,9 @@ export default function HomePage() {
 
         {/* ── Step 3: Core Capabilities Bento Grid (#features) ──────────────── */}
         <FeaturesBento />
+
+        {/* ── Download the Windows installer (#download) ─────────────────────── */}
+        <DownloadSection />
 
         {/* ── Step 3: Interactive System Architecture Pipeline (#architecture) ── */}
         <ArchitecturePipeline />

@@ -1,24 +1,14 @@
+import Image from "next/image";
+import mark from "@/public/logo-mark.png";
+
 interface LogoMarkProps {
+  /** Set the height; the width follows the mark's shape. */
   className?: string;
 }
 
-/**
- * HyperDrive mark: a hexagonal drive housing with an "H" whose crossbar is drawn
- * as streamed chunks. Single colour (currentColor) so it sits quietly in the UI.
- */
-export function LogoMark({ className = "size-5" }: LogoMarkProps) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
-      <path
-        d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25L16 2.5Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M11 10.5v11M21 10.5v11" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M11.5 16h1.6M15.2 16h1.6M18.9 16h1.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
+/** HyperDrive mark: the "H", its orbit and the cloud, for dark backgrounds. Decorative: the name is always next to it. */
+export function LogoMark({ className = "h-5 w-auto" }: LogoMarkProps) {
+  return <Image src={mark} alt="" width={84} loading="eager" className={className} />;
 }
 
 export function Logo() {
